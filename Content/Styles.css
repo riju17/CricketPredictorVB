@@ -1,0 +1,238 @@
+:root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-result: #0f2742;
+    --text-main: #1f2d3d;
+    --text-muted: #4f5f73;
+    --accent: #0b74de;
+    --accent-dark: #085ab0;
+    --danger: #c53030;
+    --success-chip: #d8f3dc;
+    --success-chip-text: #135d35;
+    --border-soft: #d9e2ef;
+    --shadow: 0 14px 35px rgba(17, 44, 79, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 10% 10%, #e3efff 0%, transparent 42%),
+        radial-gradient(circle at 90% 90%, #e7f8ff 0%, transparent 36%),
+        var(--bg-main);
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.app-card {
+    width: 100%;
+    max-width: 840px;
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 0.3px;
+}
+
+.app-header p {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+}
+
+.validation-summary {
+    margin-top: 18px;
+    background: #fff4f4;
+    border: 1px solid #fecaca;
+    color: #8f1d1d;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.inline-validation {
+    display: block;
+    margin-top: 12px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.form-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #203246;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.input-control {
+    width: 100%;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.96rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-control:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(11, 116, 222, 0.15);
+}
+
+.field-error {
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: 0.84rem;
+}
+
+.button-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0b74de, #0f98dc);
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(11, 116, 222, 0.28);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #085ab0, #0c83bf);
+}
+
+.btn-secondary {
+    background: #e8eef6;
+    color: #27405c;
+}
+
+.btn-secondary:hover {
+    background: #dbe5f0;
+}
+
+.result-card {
+    margin-top: 24px;
+    border-radius: 14px;
+    background: var(--bg-result);
+    color: #ecf5ff;
+    padding: 18px;
+}
+
+.result-card h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.3rem;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(236, 245, 255, 0.16);
+}
+
+.result-row:last-of-type {
+    border-bottom: none;
+}
+
+.result-label {
+    color: #c9def5;
+}
+
+.result-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.confidence-badge {
+    display: inline-block;
+    background: var(--success-chip);
+    color: var(--success-chip-text);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.result-text {
+    margin-top: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.result-text h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: #cfe7ff;
+}
+
+.commentary {
+    border-left: 3px solid #40c9ff;
+}
+
+@media (max-width: 720px) {
+    .app-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
